@@ -70,3 +70,10 @@ Nguồn: mẫu "Press information" Cambridge gửi trung tâm mới (bản 14/03
 | Tên chương trình | chương trình Cambridge Early Years cho trẻ 3–6 tuổi | the Cambridge Early Years programme for children aged 3–6 |
 
 Chứng nhận chỉ áp dụng cho cơ sở Chùa Láng, nên câu trạng thái luôn nêu tên Chùa Láng; câu chung cho cả hệ thống và các cơ sở khác giữ "chương trình theo khung Cambridge Early Years". Bộ kiểm tra (`npm run check` mục 3) báo đỏ nếu một khối chữ nhắc "Trung tâm Cambridge Early Years" / "Cambridge Early Years Centre" mà không có tên Chùa Láng.
+
+## Logo trên site (đã dựng sẵn, đang tắt)
+
+- Tệp: `public/thuong-hieu/cambridge-eyc-trang.png` (bản trắng cho nền tối, thu nhỏ đúng tỉ lệ từ bản PNG nhà trường tải ở School Support Hub, 30/11/2026). Không sửa gì khác.
+- Vị trí: chân trang, cao 48px (logo Casa 64px), nền trơn, khoảng trống bằng một chiều rộng khiên, kèm câu "Cơ sở Chùa Láng là Trung tâm Cambridge Early Years (… mã VN068)" dẫn tới trang Chùa Láng.
+- Công tắc: `CAMBRIDGE_LOGO_HIEN` trong `src/data/thuong-hieu.ts`, đang `false`. Chỉ đổi thành `true` khi Cambridge đã duyệt bằng văn bản và chủ trường đồng ý. Dựng bản xem trước để xin duyệt: `CASA_LOGO_CAMBRIDGE=1 npm run check`, rồi `npx astro preview`.
+- Email xin duyệt: soạn nháp ngày 30/11/2026 (tiêu đề có VN068, kèm 4 ảnh chụp chân trang và câu trạng thái, bản dịch tiếng Anh, câu hỏi cách gọi cho Kim Mã, Mỹ Đình).

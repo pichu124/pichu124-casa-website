@@ -480,3 +480,9 @@ body.co-thanh-day { padding-bottom: calc(var(--cao-thanh-day) + env(safe-area-in
 .the--gon { padding: var(--k-3) var(--k-4); gap: var(--k-1); }
 .the--gon h3 { font-size: 1.0625rem; }
 .the--gon .the__mo-ta { font-size: .9375rem; line-height: 1.45; }
+
+/* Logo Cambridge Early Years Centre (Q46): nhỏ hơn logo Casa (48px so với 64px), nền trơn, khoảng trống quanh
+   logo bằng một chiều rộng khiên (khoảng 16px ở cỡ này), chỉ gắn với cơ sở Chùa Láng */
+.chan-web__cambridge { display: flex; flex-wrap: wrap; align-items: center; gap: var(--k-3) var(--k-5); margin-top: var(--k-7); }
+.chan-web__cambridge img { height: 48px; width: auto; padding: 16px; box-sizing: content-box; margin: -16px; }
+.chan-web__cambridge p { margin: 0; font-size: var(--co-nho); color: var(--mau-toi-chu-phu); max-width: 34rem; }

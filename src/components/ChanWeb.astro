@@ -3,7 +3,7 @@ import Can from './Can.astro';
 import { CO_SO, type Lang } from '../data/co-so';
 import { LIEN_HE } from '../data/lien-he';
 import { url, taoT, FORM_ANCHOR } from '../i18n/routes';
-import { LOGO, KHAU_HIEU } from '../data/thuong-hieu';
+import { LOGO, KHAU_HIEU, CAMBRIDGE_LOGO, CAMBRIDGE_LOGO_HIEN } from '../data/thuong-hieu';
 interface Props { lang: Lang; routeKey?: string }
 const { lang, routeKey } = Astro.props;
 const t = taoT(lang);
@@ -58,6 +58,12 @@ const nam = new Date().getFullYear();
         </ul>
       </section>
     </div>
+    {CAMBRIDGE_LOGO_HIEN && (
+      <div class="chan-web__cambridge">
+        <img src={CAMBRIDGE_LOGO.src} width={CAMBRIDGE_LOGO.rong} height={CAMBRIDGE_LOGO.cao} alt={CAMBRIDGE_LOGO.alt} loading="lazy" />
+        <p><a href={url('co-so-chua-lang', lang) + '#cambridge'}>{CAMBRIDGE_LOGO.cau[lang]}</a></p>
+      </div>
+    )}
     <div class="chan-web__day">
       <p>© {nam} {LIEN_HE.donVi ? LIEN_HE.donVi[lang] : <Can noi={t('tên đơn vị', 'entity name')} />}. {t('Địa chỉ liên hệ', 'Contact address')}: {LIEN_HE.diaChiDonVi[lang]}.</p>
       <p><a href={routeKey ? url(routeKey, khac) : url('home', khac)} hreflang={khac} lang={khac}>{khac === 'en' ? 'English' : 'Tiếng Việt'}</a></p>

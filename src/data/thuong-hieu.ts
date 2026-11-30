@@ -28,3 +28,16 @@ export const MONTESSORI_BO_TRO = {
   vi: 'Bên cạnh chương trình theo khung Cambridge Early Years, trường dùng phương pháp và giáo cụ Montessori để bổ trợ cho quá trình học tập của bé.',
   en: 'Alongside the programme based on the Cambridge Early Years framework, the school uses Montessori methods and materials to support children’s learning.',
 };
+
+// Logo "Cambridge Early Years Centre" ở chân trang (QUYET-DINH Q46). Bản trắng cho nền tối, thu nhỏ đúng tỉ lệ,
+// không sửa gì khác. CHỈ BẬT khi Cambridge đã duyệt bằng văn bản (logoapproval@cambridgeinternational.org,
+// tiêu đề có VN068) và chủ trường đồng ý. Biến môi trường CASA_LOGO_CAMBRIDGE=1 chỉ để dựng bản xem trước gửi xin duyệt.
+export const CAMBRIDGE_LOGO_HIEN = false || process.env.CASA_LOGO_CAMBRIDGE === '1';
+export const CAMBRIDGE_LOGO = {
+  src: '/thuong-hieu/cambridge-eyc-trang.png', rong: 333, cao: 144,
+  alt: 'Cambridge International Education – Cambridge Early Years Centre',
+  cau: {
+    vi: 'Cơ sở Chùa Láng là Trung tâm Cambridge Early Years (Cambridge Early Years Centre, mã VN068).',
+    en: 'The Chùa Láng campus is a Cambridge Early Years Centre (centre number VN068).',
+  },
+};
