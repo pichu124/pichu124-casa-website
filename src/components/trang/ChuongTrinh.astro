@@ -1,9 +1,10 @@
 ---
-// Chương trình: tổng quan theo tuổi, so sánh hai hệ (góc riêng của trang), một ngày ở Casa.
+// Chương trình: tổng quan theo tuổi, so sánh hai hệ (góc riêng của trang), một ngày ở Casa, hoạt động ngoại khoá và sự kiện (Q44).
 import Base from '../../layouts/Base.astro';
 import KhoiCta from '../KhoiCta.astro';
 import MotNgay from '../MotNgay.astro';
 import BangLop from '../BangLop.astro';
+import { HOAT_DONG, SU_KIEN } from '../../data/hoat-dong';
 import type { Lang } from '../../data/co-so';
 import { url, taoT } from '../../i18n/routes';
 interface Props { lang: Lang }
@@ -93,6 +94,33 @@ const duongDan = [
       </div>
       <MotNgay lang={lang} />
       <p class="sau-luoi">{t('Nhà trường tổ chức hoạt động ngoại khoá, dã ngoại và chương trình hè phù hợp với từng độ tuổi, theo đăng ký và thu phí riêng.', 'The school runs extracurricular activities, outings and summer programmes suited to each age group, on registration and with separate fees.')}</p>
+    </div>
+  </section>
+
+  <section class="phan phan--phu" aria-labelledby="ngoai-khoa" id="hoat-dong">
+    <div class="khung">
+      <div class="phan__dau">
+        <h2 id="ngoai-khoa">{t('Hoạt động ngoại khoá', 'Extracurricular activities')}</h2>
+        <p>{t('Mỗi hoạt động là một trải nghiệm để bé khám phá và rèn kỹ năng theo cách hợp lứa tuổi. Cả ba cơ sở có đủ các hoạt động dưới đây, riêng Kỹ năng an toàn có ở Chùa Láng và Mỹ Đình.', 'Each activity lets children explore and build skills in a way that suits their age. All three campuses offer the activities below; Safety skills is offered at Chùa Láng and Mỹ Đình.')}</p>
+      </div>
+      <ul class="luoi luoi--gon danh-sach-tron" role="list">
+        {HOAT_DONG.map((h) => (
+          <li class="the the--gon">
+            <h3>{h.ten[lang]}</h3>
+            <p class="the__mo-ta">{h.mo[lang]}{h.khongCo && ' (Chùa Láng, Mỹ Đình)'}</p>
+          </li>
+        ))}
+      </ul>
+
+      <h3 class="sau-luoi" id="su-kien">{t('Sự kiện trong năm học', 'Events through the school year')}</h3>
+      <ul class="luoi danh-sach-tron" role="list">
+        {SU_KIEN.map((s) => (
+          <li class="the the--nhan">
+            <h4 class="the__tieu-de">{s.so} {s.ten[lang]}</h4>
+            <p class="the__mo-ta">{s.mo[lang]}</p>
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 

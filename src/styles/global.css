@@ -473,3 +473,10 @@ body.co-thanh-day { padding-bottom: calc(var(--cao-thanh-day) + env(safe-area-in
 .gia-tri__chu { display: inline-block; font-weight: 700; font-size: 1.5rem; color: var(--brand-do); letter-spacing: .04em; margin-bottom: var(--k-1); }
 .gia-tri__en { font-weight: 400; color: var(--mau-chu-phu); font-size: var(--co-nho); }
 .gia-tri > li:last-child { grid-column: 1 / -1; }
+
+/* Trang Chương trình: hoạt động ngoại khoá, lưới gọn hai cột trên điện thoại (Q44) */
+.luoi--gon { gap: var(--k-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 9.5rem), 1fr)); }
+@media (min-width: 40rem) { .luoi--gon { grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: var(--k-4); } }
+.the--gon { padding: var(--k-3) var(--k-4); gap: var(--k-1); }
+.the--gon h3 { font-size: 1.0625rem; }
+.the--gon .the__mo-ta { font-size: .9375rem; line-height: 1.45; }

@@ -57,6 +57,9 @@ Khi lệch, **Casa facts thắng**: sửa bản chép này, không sửa ngượ
 - Bếp một chiều, trường tự nấu toàn bộ, kể cả bánh. **Đã chốt** (xác nhận 18/11/2026).
 - Số bữa theo cơ sở (chủ trường, phản hồi A6 25/11/2026; thay dòng "4 bữa mỗi ngày" cũ): **Kim Mã 4 bữa** (sáng, phụ sáng, trưa, phụ chiều); **Chùa Láng, Mỹ Đình 5 bữa** (thêm bữa sữa tươi lúc 16h). Viết chung cho cả hệ thống: "4–5 bữa mỗi ngày tùy cơ sở". Ciputra: **chưa có**. **Đã chốt.**
 - Ngoại khoá, dã ngoại, chương trình hè phù hợp từng độ tuổi, theo đăng ký, thu phí riêng. **Đã chốt.**
+- Hoạt động ngoại khoá (tài liệu "Chương trình ngoại khoá" của trường, người phụ trách dự án gửi 30/11/2026; trả lời Q9): Âm nhạc, Kỹ năng an toàn, Khoa học, Robotics, Sáng tạo nghệ thuật, Nấu ăn, Thể chất, Storytelling, Thư viện (lớp lớn), Casa Talk Show, Casa Tranh tài, Hoạt động theo House (6 House: Lion, Cat, Eagle, Elephant, Panther, Hippo). Cả ba cơ sở có đủ, **trừ Kỹ năng an toàn: Kim Mã không có**. **Đã chốt.** Chưa rõ các hoạt động này có thuộc nhóm "theo đăng ký, thu phí riêng" ở dòng trên hay không: site không ghi phí cho danh sách này.
+- Sự kiện trong năm (tài liệu "Sự kiện trong năm", 30/11/2026): 6 chuyến dã ngoại (trang trại, bảo tàng, nhà sách, khu vui chơi ngoài trời…); 6 ngày hội tại trường (Khai giảng, Trung thu, Hoá trang, Giáng sinh, Tết Nguyên đán, Quốc tế Thiếu nhi); 1 sự kiện mùa đông toàn trường (Ngày hội Thể thao hoặc Hội chợ Tết); 1 Đại nhạc hội mùa hè; Lễ tốt nghiệp khối tiền tiểu học tháng 5, tổ chức cùng Đại nhạc hội. **Đã chốt.**
+- Phonics: không có trong danh sách ngoại khoá; thuộc giờ tiếng Anh (chờ Q10).
 
 ## Tuyển sinh (phiếu câu 13–14)
 
