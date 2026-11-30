@@ -50,7 +50,7 @@ Hỏi ba mẹ sẽ biết con ăn, ngủ, học thế nào trong ngày bằng c�
 
 Đừng chỉ hỏi con số tổng. Hãy hỏi biểu phí gồm những khoản nào: học phí, tiền ăn, trông muộn, ngoại khoá, chương trình hè, phí nhập học. Hai trường có tổng gần nhau có thể khác hẳn nhau khi tính từng khoản.
 
-Ở Casa, nhà trường gửi biểu phí sau khi trao đổi với gia đình về độ tuổi của bé, cơ sở và hệ học. Trông muộn, ngoại khoá và chương trình hè theo đăng ký, thu phí riêng.
+Ở Casa, nhà trường gửi biểu phí sau khi trao đổi với gia đình về độ tuổi của bé, cơ sở và hệ học. Trông muộn theo đăng ký, thu phí riêng. Hoạt động ngoại khoá không thu thêm phí; một số sự kiện lớn, chuyến dã ngoại hoặc chương trình hè có thể có phí, nhà trường báo trước.
 
 ## Sau buổi tham quan
 

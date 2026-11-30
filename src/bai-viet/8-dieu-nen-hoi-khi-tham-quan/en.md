@@ -50,7 +50,7 @@ Ask how you will know how your child ate, slept and learned each day, and how of
 
 Do not ask only for the total. Ask what the fee schedule covers: tuition, meals, late care, extracurricular activities, summer programme, enrolment fee. Two schools with similar totals can differ a lot item by item.
 
-At Casa, the school sends the fee schedule after talking with the family about the child's age, campus and track. Late care, extracurricular activities and the summer programme are by registration and charged separately.
+At Casa, the school sends the fee schedule after talking with the family about the child's age, campus and track. Late care is by registration and charged separately. Extracurricular activities are not charged separately; some large events, field trips or summer programmes may have a fee, announced in advance.
 
 ## After the visit
 
