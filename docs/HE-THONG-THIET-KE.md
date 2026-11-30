@@ -1,6 +1,6 @@
 # Hệ thống thiết kế
 
-Lập ngày 15/11/2026, cập nhật 18/11/2026 theo bộ nhận diện của trường (phiếu câu 1–3). Mã nguồn: `src/styles/global.css` (token ở `:root`, thành phần bên dưới). Trang áp dụng mẫu: trang chủ (`src/components/trang/TrangChu.astro`).
+Lập ngày 15/11/2026, cập nhật 30/11/2026 theo bộ định vị mới (QUYET-DINH Q47; lớp CSS trang chủ mới ở cuối `global.css`), 18/11/2026 theo bộ nhận diện của trường (phiếu câu 1–3). Mã nguồn: `src/styles/global.css` (token ở `:root`, thành phần bên dưới). Trang áp dụng mẫu: trang chủ (`src/components/trang/TrangChu.astro`).
 
 **Đầu vào**
 
@@ -21,9 +21,11 @@ Giá trị gốc nằm ở nhóm `--brand-*`; các token ngữ nghĩa trỏ về
 | Token | Giá trị | Dùng cho |
 |---|---|---|
 | `--brand-navy`, `--brand-do`, `--brand-pastel`, `--brand-xam` | `#23265a`, `#e54041`, `#8eb7e1`, `#51535a` | Màu gốc của bộ nhận diện |
-| `--mau-nen`, `--mau-be-mat` | `#ffffff` | Nền trang, thẻ, form, bảng |
-| `--mau-be-mat-phu` | `#eef4fb` | Nền phần xen kẽ (xanh pastel rất nhạt) |
-| `--mau-vien` | `#d6deea` | Viền thẻ, đường kẻ |
+| `--mau-nen` | `#fbf8f3` (kem ấm) | Nền trang (Q47) |
+| `--mau-be-mat` | `#ffffff` | Thẻ, form, bảng nổi trên nền kem |
+| `--mau-be-mat-phu` | `#f3ede2` (cát ấm) | Nền phần xen kẽ (Q47) |
+| `--mau-go` | `#e8dfd1` (gỗ mộc) | Khối nhấn, khối hành động, đường nối lộ trình; không dùng cho chữ (Q47) |
+| `--mau-vien` | `#e4dacb` | Viền form, bảng, đường kẻ (thẻ không viền, dùng bóng) |
 | `--mau-vien-o-nhap` | `#6f7480` | Viền ô nhập (≥ 3:1 với nền trắng) |
 | `--mau-chu` | `#2b2d3a` | Chữ thân |
 | `--mau-chu-phu` | xám đậm | Chữ phụ, gợi ý |
@@ -71,7 +73,7 @@ Giá trị gốc nằm ở nhóm `--brand-*`; các token ngữ nghĩa trỏ về
 - **Khoảng cách:** `--k-1` … `--k-9` = 4, 8, 12, 16, 24, 32, 48, 64, 96 px. Giữa hai phần: `--k-phan` (48 → 88 px).
 - **Khung:** rộng tối đa 72rem (1152 px); lề hai bên `--le` = 16 → 32 px.
 - **Lưới:** `.luoi` tự xếp cột theo chỗ trống (mỗi cột tối thiểu 248 px), không gắn với kích thước thiết bị cụ thể; `.luoi--2` tối thiểu 320 px.
-- **Bo góc:** 8 px cho ô nhập; 14 px cho thẻ, bảng, form; tròn hẳn cho nút và huy hiệu.
+- **Bo góc:** 8 px cho ô nhập; 20 px cho thẻ, bảng; 28 px cho khối lớn, form, ảnh; tròn hẳn cho nút và huy hiệu (Q47).
 - **Viền:** 1 px `--mau-vien`. Ô nhập 1.5 px `--mau-vien-o-nhap`. Thẻ được nhấn mạnh có viền trên 5 px màu chính.
 - **Bóng:** hai mức, `--bong-the` (thường) và `--bong-the-noi` (khi rê chuột).
 

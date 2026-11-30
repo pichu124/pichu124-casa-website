@@ -77,6 +77,12 @@ const lopCoSo = [
   c.lop.tienTieuHoc === 'buoi-chieu' && t('Bé 3–6 tuổi học chung lớp; buổi chiều, bé 5–6 tuổi học riêng chương trình tiền tiểu học', 'Children aged 3–6 share one class; in the afternoons, 5–6-year-olds study the pre-primary programme separately'),
   c.buaAn && t(`${c.buaAn.so} bữa mỗi ngày (${c.buaAn.chiTiet.vi}), do bếp một chiều của trường tự nấu`, `${c.buaAn.so} meals a day (${c.buaAn.chiTiet.en}), cooked in the school’s own one-way kitchen`),
 ].filter(Boolean) as string[];
+// Câu dẫn riêng từng cơ sở theo bộ định vị (QUYET-DINH Q47, bảng "Thông điệp theo cơ sở"); chỉ dùng sự thật đã chốt.
+const DAN_CO_SO: Record<string, string> = {
+  'kim-ma': t('Một ngôi nhà có sân vườn giữa phố: biệt thự có sân chơi ngoài trời, hệ song ngữ với giáo viên nước ngoài dạy theo tiết.', 'A home with a garden in the city: a villa with an outdoor playground, and a bilingual track with scheduled lessons from foreign teachers.'),
+  'chua-lang': t('Cơ sở Chùa Láng là Trung tâm Cambridge Early Years được Cambridge chấp thuận; hệ quốc tế có giáo viên nước ngoài trong lớp cả ngày.', 'The Chùa Láng campus is an approved Cambridge Early Years Centre; in the international track, a foreign teacher is in the class all day.'),
+  'my-dinh': t('Chương trình theo khung Cambridge Early Years cho trẻ 3–6 tuổi, hệ quốc tế có giáo viên nước ngoài trong lớp cả ngày, khu vui chơi trong nhà và ngoài trời.', 'A programme based on the Cambridge Early Years framework for ages 3–6, an international track with a foreign teacher in the class all day, and indoor and outdoor play areas.'),
+};
 const khac = CO_SO.filter((x) => x.slug !== slug && x.trangThai === 'dang-tuyen-sinh');
 ---
 <Base lang={lang} routeKey={key} duongDan={duongDan} tieuDe={tieuDe} tieuDeDayDu moTa={moTa} schema={[...schema, ...schemaHoiDap]}>
@@ -89,7 +95,7 @@ const khac = CO_SO.filter((x) => x.slug !== slug && x.trangThai === 'dang-tuyen-
       <h1>{laCiputra ? 'Casa Preschool – Ciputra' : t(`Casa Preschool – ${c.ten.vi}`, `Casa Preschool – ${c.ten.en}`)}</h1>
       {laCiputra
         ? <p class="dau-trang__phu">{t('Chương trình theo khung Cambridge Early Years cho trẻ 3–6 tuổi. Lớp trộn tuổi theo tinh thần Montessori cho bé từ 12 tháng. Dự kiến khai trương quý 4/2027.', 'A programme based on the Cambridge Early Years framework for children aged 3–6. Mixed-age classes in the spirit of Montessori for children from 12 months. Expected to open in Q4 2027.')}</p>
-        : <p class="dau-trang__phu">{t('Cơ sở đang tuyển sinh của hệ thống mầm non Casa Preschool.', 'A Casa Preschool campus that is enrolling now.')}</p>}
+        : <p class="dau-trang__phu">{DAN_CO_SO[slug] ?? t('Cơ sở đang tuyển sinh của hệ thống mầm non Casa Preschool.', 'A Casa Preschool campus that is enrolling now.')}</p>}
     </div>
   </section>
 

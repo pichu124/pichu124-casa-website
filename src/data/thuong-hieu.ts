@@ -3,7 +3,19 @@
 // Tên cũ giữ làm alternateName trong schema để Google nối với website cũ.
 export const TEN = 'Casa Preschool';
 export const TEN_CU = 'Casa dei Bambini';
-export const KHAU_HIEU = { vi: 'Em bé hạnh phúc, Ba mẹ yên tâm', en: 'Happy children, carefree parents' };
+// Bộ định vị thương hiệu mới (đề xuất 30/11/2026, QUYET-DINH Q47; tài liệu Docs "Định vị thương hiệu Casa Preschool").
+// Khẩu hiệu mới CHỈ BẬT khi chủ trường duyệt (Q6: giữ khẩu hiệu cũ tới khi có nhận diện mới). Biến môi trường
+// CASA_DINH_VI_MOI=1 chỉ để dựng bản xem trước. Khi bật, khẩu hiệu cũ lùi xuống làm câu ký tên phụ.
+export const DINH_VI_MOI = false || process.env.CASA_DINH_VI_MOI === '1';
+const KHAU_HIEU_CU = { vi: 'Em bé hạnh phúc, Ba mẹ yên tâm', en: 'Happy children, carefree parents' };
+const KHAU_HIEU_MOI = { vi: 'Ấm như nhà, vững từng bước', en: 'Feels like home, steady every step' };
+export const KHAU_HIEU = DINH_VI_MOI ? KHAU_HIEU_MOI : KHAU_HIEU_CU;
+export const KHAU_HIEU_PHU: { vi: string; en: string } | null = DINH_VI_MOI ? KHAU_HIEU_CU : null;
+/** Thông điệp mở đầu của nhà trường (CASA LOVE, dùng tạm từ 19/11/2026, QUYET-DINH Q27). */
+export const THONG_DIEP = {
+  vi: 'Mỗi đứa trẻ đều xứng đáng lớn lên trong yêu thương, được tôn trọng và phát triển theo cách riêng của mình.',
+  en: 'Every child deserves to grow up loved, to be respected and to develop in their own way.',
+};
 export const LOGO = {
   ngang: { src: '/thuong-hieu/logo-primary.svg', rong: 681, cao: 283 },
   ngangTrang: { src: '/thuong-hieu/logo-primary-2.svg', rong: 681, cao: 283 },

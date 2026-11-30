@@ -5,13 +5,14 @@ import Icon from '../Icon.astro';
 import Can from '../Can.astro';
 import { Picture } from 'astro:assets';
 import KhungVideo from '../KhungVideo.astro';
-import { ANH } from '../../data/anh';
 import KhoiCta from '../KhoiCta.astro';
 import MotNgay from '../MotNgay.astro';
 import { CO_SO, CIPUTRA_CONG_KHAI, type Lang } from '../../data/co-so';
 import { LIEN_HE, SITE } from '../../data/lien-he';
 import { url, taoT, FORM_ANCHOR } from '../../i18n/routes';
-import { TEN_CU, KHAU_HIEU, CAMBRIDGE_CENTRE } from '../../data/thuong-hieu';
+import { TEN_CU, KHAU_HIEU, KHAU_HIEU_PHU, CAMBRIDGE_CENTRE, THONG_DIEP } from '../../data/thuong-hieu';
+import { ANH, ANH_CO_SO } from '../../data/anh';
+import { HOAT_DONG } from '../../data/hoat-dong';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -22,22 +23,57 @@ const sapMo = CO_SO.filter((c) => c.trangThai === 'sap-khai-truong');
 // Hệ nào có ở cơ sở nào: sinh từ bảng cơ sở, không gõ tay
 const coHe = (k: 'quocTe' | 'songNgu') => dangTuyen.filter((c) => c.lop[k] === 'co').map((c) => c.ten[lang]).join(', ');
 
-// Khối "Vì sao chọn Casa": mỗi ý là một sự thật đã chốt, không so sánh với trường khác
-const LY_DO = [
-  { ten: t('Hơn 10 năm ở Hà Nội', 'Over 10 years in Hanoi'),
-    noi: t('Hệ thống mầm non xuyên suốt hơn 10 năm, với ba cơ sở đang tuyển sinh: Kim Mã, Chùa Láng, Mỹ Đình.', 'A preschool group running for over 10 years, with three campuses enrolling now: Kim Mã, Chùa Láng and Mỹ Đình.') },
-  { ten: t('Từ 15 tháng đến 6 tuổi', 'From 15 months to 6 years'),
-    noi: t('Nhà trẻ, mẫu giáo và tiền tiểu học trong cùng một trường, con không phải đổi môi trường giữa chừng.', 'Nursery, kindergarten and pre-primary in one school, so your child does not need to change schools along the way.') },
-  { ten: t('Bếp trường tự nấu mọi bữa', 'Every meal cooked in our own kitchen'),
-    noi: t('Bếp một chiều của trường nấu toàn bộ 4–5 bữa mỗi ngày tùy cơ sở, kể cả bánh và đồ ăn nhẹ.', 'The school’s one-way kitchen cooks all 4–5 daily meals, depending on the campus, including cakes and snacks.') },
-  { ten: t('Giáo viên nước ngoài ở cả hai hệ', 'Foreign teachers in both tracks'),
-    noi: t('Hệ quốc tế: mỗi lớp có giáo viên nước ngoài. Hệ song ngữ: giáo viên nước ngoài dạy theo tiết.', 'International track: a foreign teacher in every class. Bilingual track: a foreign teacher teaches scheduled lessons.') },
-  { ten: t('Chùa Láng: Trung tâm Cambridge Early Years', 'Chùa Láng: a Cambridge Early Years Centre'),
-    noi: t(`Cơ sở Chùa Láng được Cambridge chấp thuận là Trung tâm Cambridge Early Years (mã ${CAMBRIDGE_CENTRE.ma}).`, `The Chùa Láng campus is an approved Cambridge Early Years Centre (centre number ${CAMBRIDGE_CENTRE.ma}).`),
-    href: url('co-so-chua-lang', lang) + '#cambridge' },
-  { ten: t('Lịch hợp với ba mẹ đi làm', 'A schedule that suits working parents'),
-    noi: t('Học từ 7h30 đến 17h30, trông muộn đến 18h30 (có tính phí). Mùa hè trường vẫn học, chỉ nghỉ 1 tuần.', 'Classes from 7:30 to 17:30, late care until 18:30 (charged). School continues through the summer with just one week off.') },
+// Ba trụ cột của bộ định vị (QUYET-DINH Q47). Mỗi ý là một sự thật đã chốt, không so sánh với trường khác.
+const TRU_COT = [
+  { ten: t('Ấm như nhà', 'Feels like home'),
+    hua: t('Chăm chút từng bữa ăn, giấc ngủ, giờ chơi.', 'Care in every meal, nap and playtime.'),
+    y: [
+      t('Bếp một chiều của trường tự nấu 4–5 bữa mỗi ngày tùy cơ sở, kể cả bánh và đồ ăn nhẹ.', 'The school’s one-way kitchen cooks all 4–5 daily meals, depending on the campus, including cakes and snacks.'),
+      t('Ba mẹ theo dõi ngày của con qua app liên lạc; đón trả theo quy trình rõ ràng.', 'Parents follow their child’s day through our messaging app; drop-off and pick-up follow a clear procedure.'),
+      t('Học 7h30–17h30, trông muộn đến 18h30 (có tính phí); mùa hè vẫn học, chỉ nghỉ 1 tuần.', 'Classes 7:30–17:30, late care until 18:30 (charged); school continues in summer with one week off.'),
+    ],
+    lk: { href: url('about', lang), ten: t('Về Casa Preschool', 'About Casa Preschool') } },
+  { ten: t('Học có lộ trình', 'A clear learning path'),
+    hua: t('Mỗi năm con vững thêm một bước.', 'Every year, your child grows one step steadier.'),
+    y: [
+      t('Nhà trẻ, mẫu giáo và tiền tiểu học trong cùng một trường, từ 15 tháng đến lớp 1.', 'Nursery, kindergarten and pre-primary in one school, from 15 months to Grade 1.'),
+      t('Trẻ 3–6 tuổi học theo khung Cambridge Early Years; phương pháp và giáo cụ Montessori bổ trợ.', 'Children aged 3–6 follow the Cambridge Early Years framework, supported by Montessori methods and materials.'),
+      t(`Cơ sở Chùa Láng là Trung tâm Cambridge Early Years (mã ${CAMBRIDGE_CENTRE.ma}).`, `The Chùa Láng campus is a Cambridge Early Years Centre (centre number ${CAMBRIDGE_CENTRE.ma}).`),
+    ],
+    lk: { href: url('programmes', lang), ten: t('Xem chương trình học', 'See our programmes') } },
+  { ten: t('Tự tin trong hai ngôn ngữ', 'Confident in two languages'),
+    hua: t('Con dám nói, dám thử và tự làm.', 'Children dare to speak, to try and to do things themselves.'),
+    y: [
+      t('Giáo viên nước ngoài ở cả hai hệ; hệ quốc tế có giáo viên nước ngoài trong lớp cả ngày.', 'Foreign teachers in both tracks; in the international track, a foreign teacher is in the class all day.'),
+      t('Bé tự chọn, tự làm với giáo cụ Montessori trong lớp học.', 'Children choose and work on their own with Montessori materials in class.'),
+      t(`Casa Talk Show, hoạt động theo House và ${HOAT_DONG.length} hoạt động ngoại khoá không thu thêm phí.`, `Casa Talk Show, House activities and ${HOAT_DONG.length} extracurricular activities at no extra charge.`),
+    ],
+    lk: { href: url('programmes', lang) + '#hoat-dong', ten: t('Xem hoạt động ngoại khoá', 'See extracurricular activities') } },
 ];
+
+// Lộ trình theo tuổi: "vững từng bước"
+const LO_TRINH = [
+  { tuoi: t('15 – 36 tháng', '15 – 36 months'), ten: t('Nhà trẻ', 'Nursery'), href: url('nursery', lang),
+    noi: t('Làm quen lớp học, bạn bè và tiếng Anh, theo định hướng Montessori.', 'Getting used to the classroom, friends and English, guided by Montessori principles.') },
+  { tuoi: t('3 – 6 tuổi', '3 – 6 years'), ten: t('Mẫu giáo', 'Kindergarten'), href: url('kindergarten', lang),
+    noi: t('Chương trình theo khung Cambridge Early Years; phương pháp và giáo cụ Montessori bổ trợ.', 'A programme based on the Cambridge Early Years framework, supported by Montessori methods and materials.') },
+  { tuoi: t('5 – 6 tuổi', '5 – 6 years'), ten: t('Tiền tiểu học', 'Pre-primary'), href: url('kindergarten', lang) + '#tien-tieu-hoc',
+    noi: t('Kỹ năng chuẩn bị vào lớp 1. Có ở cả ba cơ sở: lớp riêng ở Chùa Láng, Mỹ Đình; buổi chiều ở Kim Mã.', 'Skills to get ready for Grade 1. At all three campuses: a separate class at Chùa Láng and Mỹ Đình, afternoons at Kim Mã.') },
+  { tuoi: t('6 tuổi', '6 years'), ten: t('Vào lớp 1', 'Starting Grade 1'), href: '',
+    noi: t('Đích đến của lộ trình: con tự tin bước vào lớp 1.', 'Where the path leads: your child starts Grade 1 with confidence.') },
+];
+
+// Điểm riêng ngắn của từng cơ sở trên thẻ (từ bảng lớp và thông tin thực tế đã chốt)
+const heCoSo = (c: (typeof CO_SO)[number]) => [
+  c.lop.nhaTre === 'co' && t('Nhà trẻ', 'Nursery'),
+  c.lop.songNgu === 'co' && t('Hệ song ngữ', 'Bilingual track'),
+  c.lop.quocTe === 'co' && t('Hệ quốc tế', 'International track'),
+].filter(Boolean).join(' · ');
+const DIEM_CO_SO: Record<string, string> = {
+  'kim-ma': t('Biệt thự có sân chơi ngoài trời', 'A villa with an outdoor playground'),
+  'chua-lang': t('Chùa Láng: Trung tâm Cambridge Early Years', 'Chùa Láng: a Cambridge Early Years Centre'),
+  'my-dinh': t('Khu vui chơi trong nhà và ngoài trời', 'Indoor and outdoor play areas'),
+};
 
 const schema = [{
   '@context': 'https://schema.org',
@@ -61,12 +97,16 @@ const schema = [{
     'A preschool group in Hanoi for over 10 years, for children from 15 months to 6. Our Kim Mã, Chùa Láng and Mỹ Đình campuses are enrolling.',
   )}>
 
-  <section class="dau-trang">
-    <div class="khung dau-trang__luoi">
+  <!-- Hero: khẩu hiệu là dòng lớn của h1, dòng phụ giữ từ khoá tìm kiếm (QUYET-DINH Q47) -->
+  <section class="dt">
+    <div class="khung dt__luoi">
       <div>
-        <p class="nhan-phan">{KHAU_HIEU[lang]}</p>
-        <h1>{t('Mầm non Casa Preschool cho bé từ 15 tháng đến 6 tuổi', 'Casa Preschool preschools for children from 15 months to 6 years')}</h1>
-        <p class="dau-trang__phu">{CIPUTRA_CONG_KHAI ? t(
+        <p class="dt__nhan">{t('Mầm non Casa Preschool · Hà Nội', 'Casa Preschool · Hanoi')}</p>
+        <h1>
+          <span class="dt__lon">{KHAU_HIEU[lang]}</span>
+          <span class="dt__phu">{t('Mầm non cho bé từ 15 tháng đến 6 tuổi', 'Preschool for children from 15 months to 6 years')}</span>
+        </h1>
+        <p class="dt__dan">{CIPUTRA_CONG_KHAI ? t(
           'Hơn 10 năm chăm sóc và giáo dục trẻ tại Hà Nội. Ba cơ sở Kim Mã, Chùa Láng, Mỹ Đình đang tuyển sinh; cơ sở Ciputra dự kiến khai trương quý 4/2027.',
           'Over 10 years of caring for and teaching young children in Hanoi. Our Kim Mã, Chùa Láng and Mỹ Đình campuses are enrolling now; the Ciputra campus is expected to open in Q4 2027.',
         ) : t(
@@ -77,46 +117,131 @@ const schema = [{
           <a class="nut nut--chinh nut--lon" href={url('admissions', lang) + FORM_ANCHOR}>{t('Đăng ký tham quan', 'Book a visit')}</a>
           <a class="nut nut--phu nut--lon" href={LIEN_HE.tel}><Icon ten="dien-thoai" />{t(`Gọi ${LIEN_HE.hotline}`, `Call ${LIEN_HE.hotlineQuocTe}`)}</a>
         </div>
+        <p class="dt__yen-tam">{t('Buổi tham quan 30–45 phút. Đăng ký trong giờ hành chính, trường gọi lại trong ngày làm việc.', 'A visit takes 30–45 minutes. Register during office hours and the school calls back the same working day.')}</p>
       </div>
-      <Picture class="dau-trang__anh" src={ANH.dauTrang.src} formats={['avif', 'webp']} widths={[480, 720, 1000, 1400]}
-        sizes="(min-width: 56rem) 42vw, 100vw" loading="eager" fetchpriority="high"
-        alt={ANH.dauTrang.alt[lang]} />
+      <div class="dt__hinh">
+        <Picture class="dt__anh" src={ANH.dauTrang.src} formats={['avif', 'webp']} widths={[480, 720, 1000, 1400]}
+          sizes="(min-width: 56rem) 44vw, 100vw" loading="eager" fetchpriority="high"
+          alt={ANH.dauTrang.alt[lang]} />
+      </div>
     </div>
   </section>
 
-  <!-- Vì sao chọn Casa (QUYET-DINH Q34): chỉ thông tin đã chốt trong Casa facts và phiếu nhà trường -->
-  <section class="phan phan--phu" aria-labelledby="vi-sao">
+  <!-- Dải tin cậy: chỉ số liệu đã chốt -->
+  <div class="khung dai-tin-boc">
+    <ul class="dai-tin" role="list" aria-label={t('Casa Preschool trong vài con số', 'Casa Preschool at a glance')}>
+      <li><strong>10+</strong><span>{t('năm ở Hà Nội', 'years in Hanoi')}</span></li>
+      <li><strong>{dangTuyen.length}</strong><span>{t('cơ sở đang tuyển sinh', 'campuses enrolling now')}</span></li>
+      <li><strong>{t('15 th – 6 t', '15 m – 6 y')}</strong><span>{t('một trường, từ nhà trẻ đến lớp 1', 'one school, from nursery to Grade 1')}</span></li>
+      <li><strong>4–5</strong><span>{t('bữa tự nấu mỗi ngày, tùy cơ sở', 'home-cooked meals a day, by campus')}</span></li>
+    </ul>
+  </div>
+
+  <!-- Ba trụ cột -->
+  <section class="phan" aria-labelledby="tru-cot">
     <div class="khung">
       <div class="phan__dau">
-        <h2 id="vi-sao">{t('Vì sao chọn Casa Preschool', 'Why Casa Preschool')}</h2>
+        <span class="nhan-so">{t('Vì sao chọn Casa', 'Why Casa')}</span>
+        <h2 id="tru-cot">{t('Vừa ấm áp như ở nhà, vừa học có lộ trình', 'As warm as home, with a clear learning path')}</h2>
+        <p>{t('Ba mẹ không phải chọn giữa một nơi thương con và một nơi dạy con bài bản. Ở Casa, mỗi ngày đều có cả hai.', 'You should not have to choose between a place that loves your child and a place that teaches them well. At Casa, every day has both.')}</p>
       </div>
-      <ul class="luoi luoi--3 danh-sach-tron" role="list">
-        {LY_DO.map((l) => (
-          <li class="the">
-            <h3>{l.href ? <a href={l.href}>{l.ten}</a> : l.ten}</h3>
-            <p class="the__mo-ta">{l.noi}</p>
+      <ul class="tru-cot" role="list">
+        {TRU_COT.map((c, i) => (
+          <li>
+            <span class="tru-cot__so" aria-hidden="true">0{i + 1}</span>
+            <h3>{c.ten}</h3>
+            <p class="tru-cot__hua">{c.hua}</p>
+            <ul>{c.y.map((y) => <li>{y}</li>)}</ul>
+            <a class="tru-cot__lien-ket" href={c.lk.href}>{c.lk.ten}</a>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="phan phan--sat" aria-labelledby="chon-co-so">
+  <!-- Lộ trình theo tuổi -->
+  <section class="phan phan--phu" aria-labelledby="lo-trinh">
     <div class="khung">
       <div class="phan__dau">
-        <h2 id="chon-co-so">{t('Chọn cơ sở gần bạn', 'Find a campus near you')}</h2>
-        <p>{t('Mỗi cơ sở có trang riêng với địa chỉ, bản đồ và lớp học.', 'Each campus has its own page with the address, map and classes.')}</p>
+        <span class="nhan-so">{t('Vững từng bước', 'Steady every step')}</span>
+        <h2 id="lo-trinh">{t('Con bạn bao nhiêu tuổi?', 'How old is your child?')}</h2>
+        <p>{t('Từ 15 tháng đến khi vào lớp 1, con học trong cùng một trường, không phải đổi môi trường giữa chừng.', 'From 15 months until Grade 1, your child stays in one school, with no change of setting along the way.')}</p>
       </div>
-      <h3 class="nhom-tieu-de">{t('Ba cơ sở đang tuyển sinh', 'Three campuses enrolling now')}</h3>
-      <ul class="luoi danh-sach-tron" role="list">
-        {dangTuyen.map((c) => (
-          <li class="the the--lien-ket">
-            <span class="huy-hieu">{t('Đang tuyển sinh', 'Enrolling now')}</span>
-            <h4 class="the__tieu-de"><a class="the__lien-ket" href={url(`co-so-${c.slug}`, lang)}>{t(`Cơ sở ${c.ten.vi}`, `${c.ten.en} campus`)}</a></h4>
-            <p class="the__mo-ta">{c.diaChiNgan ? c.diaChiNgan[lang] : <Can noi={t('địa chỉ', 'address')} />}</p>
-            <span class="the__chan" aria-hidden="true">{t('Xem cơ sở', 'See campus')} →</span>
+      <ol class="lo-trinh">
+        {LO_TRINH.map((b) => (
+          <li>
+            <span class="lo-trinh__tuoi">{b.tuoi}</span>
+            <h3>{b.href ? <a href={b.href}>{b.ten}</a> : b.ten}</h3>
+            <p>{b.noi}</p>
           </li>
         ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Hai hệ học -->
+  <section class="phan" aria-labelledby="hai-he">
+    <div class="khung">
+      <div class="phan__dau">
+        <span class="nhan-so">{t('Lớp 3–6 tuổi', 'Ages 3–6')}</span>
+        <h2 id="hai-he">{t('Hai hệ học, chọn theo mong muốn về tiếng Anh', 'Two tracks, chosen by your hopes for English')}</h2>
+      </div>
+      <div class="he-hoc">
+        <div>
+          <h3>{t('Hệ quốc tế', 'International track')}</h3>
+          <p class="the__mo-ta">{t('Mỗi lớp có giáo viên chủ nhiệm, trợ giảng và giáo viên nước ngoài ở trong lớp cả ngày.', 'Each class has a homeroom teacher, a teaching assistant and a foreign teacher in the class all day.')}</p>
+          <p class="the__phu">{t(`Có ở cơ sở: ${coHe('quocTe')}`, `Available at: ${coHe('quocTe')}`)}</p>
+        </div>
+        <div>
+          <h3>{t('Hệ song ngữ', 'Bilingual track')}</h3>
+          <p class="the__mo-ta">{t('Mỗi lớp có giáo viên chủ nhiệm và hai trợ giảng; giáo viên nước ngoài dạy theo tiết.', 'Each class has a homeroom teacher and two teaching assistants; a foreign teacher teaches scheduled lessons.')}</p>
+          <p class="the__phu">{t(`Có ở cơ sở: ${coHe('songNgu')}`, `Available at: ${coHe('songNgu')}`)}</p>
+        </div>
+      </div>
+      <p class="sau-luoi"><a href={url('programmes', lang) + '#so-sanh-he'}>{t('So sánh hai hệ chi tiết', 'Compare the two tracks in detail')}</a></p>
+    </div>
+  </section>
+
+  <section class="phan phan--phu" aria-labelledby="mot-ngay">
+    <div class="khung">
+      <div class="phan__dau">
+        <span class="nhan-so">{t('Ấm như nhà', 'Feels like home')}</span>
+        <h2 id="mot-ngay">{t('Một ngày ở Casa', 'A day at Casa')}</h2>
+      </div>
+      <MotNgay lang={lang} />
+      <div class="khoi-video">
+        <KhungVideo lang={lang} src="/video/mot-ngay-o-casa-kim-ma.mp4" poster="/video/mot-ngay-o-casa-kim-ma.webp" rong={960} cao={540}
+          tieuDe={t('Xem một ngày của bé ở cơ sở Kim Mã', 'Watch a day at the Kim Mã campus')}
+          moTa={t('(2 phút 17 giây, lời và phụ đề tiếng Việt)', '(2 min 17 s, Vietnamese narration and subtitles)')} />
+      </div>
+    </div>
+  </section>
+
+  <!-- Các cơ sở -->
+  <section class="phan" aria-labelledby="chon-co-so">
+    <div class="khung">
+      <div class="phan__dau">
+        <span class="nhan-so">{t('Gần nhà', 'Close to home')}</span>
+        <h2 id="chon-co-so">{t('Chọn cơ sở gần bạn', 'Find a campus near you')}</h2>
+        <p>{t('Mỗi cơ sở có trang riêng với địa chỉ, bản đồ, đường đến và lớp học.', 'Each campus has its own page with the address, map, directions and classes.')}</p>
+      </div>
+      <ul class="co-so-anh" role="list">
+        {dangTuyen.map((c) => {
+          const anh = ANH_CO_SO[c.slug]?.[0];
+          return (
+            <li>
+              {anh && <Picture src={anh.src} formats={['avif', 'webp']} widths={[400, 640, 900]} sizes="(min-width: 64rem) 22rem, (min-width: 40rem) 45vw, 100vw" loading="lazy" alt={anh.alt[lang]} />}
+              <span class="huy-hieu">{t('Đang tuyển sinh', 'Enrolling now')}</span>
+              <div class="co-so-anh__chu">
+                <h3><a href={url(`co-so-${c.slug}`, lang)}>{t(`Cơ sở ${c.ten.vi}`, `${c.ten.en} campus`)}</a></h3>
+                <p class="co-so-anh__dia-chi">{c.diaChiNgan ? c.diaChiNgan[lang] : <Can noi={t('địa chỉ', 'address')} />}</p>
+                {DIEM_CO_SO[c.slug] && <p class="co-so-anh__diem">{DIEM_CO_SO[c.slug]}</p>}
+                <p class="co-so-anh__dia-chi">{heCoSo(c)}</p>
+                <span class="the__chan" aria-hidden="true">{t('Xem cơ sở', 'See campus')} →</span>
+              </div>
+            </li>
+          );
+        })}
       </ul>
       {sapMo.length > 0 && <h3 class="nhom-tieu-de">{t('Sắp khai trương', 'Opening soon')}</h3>}
       {sapMo.length > 0 && <ul class="luoi danh-sach-tron" role="list">
@@ -132,81 +257,25 @@ const schema = [{
     </div>
   </section>
 
-  <section class="phan phan--phu" aria-labelledby="theo-tuoi">
+  <!-- Ba chiếc lá: bố, mẹ và nhà trường -->
+  <section class="phan phan--sat" aria-labelledby="ba-la">
     <div class="khung">
-      <div class="phan__dau">
-        <h2 id="theo-tuoi">{t('Con bạn bao nhiêu tuổi?', 'How old is your child?')}</h2>
-        <p>{t('Chọn theo tuổi của bé để xem con sẽ học gì.', "Choose your child's age to see what they will learn.")}</p>
-      </div>
-      <div class="luoi luoi--3">
-        <article class="the the--nhan the--lien-ket">
-          <span class="huy-hieu">{t('15 tháng – 3 tuổi', '15 months – 3 years')}</span>
-          <h3><a class="the__lien-ket" href={url('nursery', lang)}>{t('Nhà trẻ', 'Nursery')}</a></h3>
-          <p class="the__mo-ta">{t('Bé làm quen với lớp học, bạn bè và tiếng Anh. Xem mô hình lớp ở từng cơ sở.', 'Children get used to the classroom, friends and English. See the class model at each campus.')}</p>
-          <span class="the__chan" aria-hidden="true">{t('Xem chương trình nhà trẻ', 'See the nursery programme')} →</span>
-        </article>
-        <article class="the the--nhan the--lien-ket">
-          <span class="huy-hieu">{t('3 – 6 tuổi', '3 – 6 years')}</span>
-          <h3><a class="the__lien-ket" href={url('kindergarten', lang)}>{t('Mẫu giáo', 'Kindergarten')}</a></h3>
-          <p class="the__mo-ta">{t('Chương trình theo khung Cambridge Early Years cho trẻ 3–6 tuổi, có chương trình tiền tiểu học chuẩn bị vào lớp 1; phương pháp và giáo cụ Montessori bổ trợ.', 'A programme based on the Cambridge Early Years framework for children aged 3–6, including a pre-primary programme that prepares them for Grade 1, supported by Montessori methods and materials.')}</p>
-          <span class="the__chan" aria-hidden="true">{t('Xem chương trình mẫu giáo', 'See the kindergarten programme')} →</span>
-        </article>
-        <article class="the the--nhan the--lien-ket">
-          <span class="huy-hieu">{t('5 – 6 tuổi', '5 – 6 years')}</span>
-          <h3><a class="the__lien-ket" href={url('kindergarten', lang) + '#tien-tieu-hoc'}>{t('Tiền tiểu học', 'Pre-primary')}</a></h3>
-          <p class="the__mo-ta">{t('Năm cuối mẫu giáo, bé được chuẩn bị kỹ năng để tự tin vào lớp 1. Có ở cả ba cơ sở: lớp riêng ở Chùa Láng, Mỹ Đình; học buổi chiều ở Kim Mã.', 'In the final kindergarten year, children build the skills to start Grade 1 with confidence. At all three campuses: a separate class at Chùa Láng and Mỹ Đình, afternoon sessions at Kim Mã.')}</p>
-          <span class="the__chan" aria-hidden="true">{t('Xem chương trình tiền tiểu học', 'See the pre-primary programme')} →</span>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section class="phan" aria-labelledby="hai-he">
-    <div class="khung">
-      <div class="phan__dau">
-        <h2 id="hai-he">{t('Hai hệ học cho trẻ 3–6 tuổi', 'Two tracks for children aged 3–6')}</h2>
-        <p>{t('Gia đình chọn hệ phù hợp với mong muốn về tiếng Anh cho con.', 'Families choose the track that fits their hopes for their child’s English.')}</p>
-      </div>
-      <div class="luoi luoi--2">
-        <div class="the">
-          <h3>{t('Hệ quốc tế', 'International track')}</h3>
-          <p class="the__mo-ta">{t('Mỗi lớp có giáo viên chủ nhiệm, trợ giảng và giáo viên nước ngoài.', 'Each class has a homeroom teacher, a teaching assistant and a foreign teacher.')}</p>
-          <p class="the__phu">{t(`Có ở cơ sở: ${coHe('quocTe')}`, `Available at: ${coHe('quocTe')}`)}</p>
+      <div class="ba-la">
+        <div>
+          <span class="nhan-so">{t('Ba chiếc lá', 'Three leaves')}</span>
+          <h2 id="ba-la">{t('Bố, mẹ và nhà trường cùng nâng đỡ con', 'Father, mother and school, raising each child together')}</h2>
+          <p class="ba-la__trich">{THONG_DIEP[lang]}</p>
+          <p>{t('Casa Preschool (tên trước đây: Casa dei Bambini) là hệ thống mầm non xuyên suốt hơn 10 năm tại Hà Nội. "Casa" nghĩa là "nhà"; ba chiếc lá đỏ trên logo là bố, mẹ và nhà trường cùng nâng đỡ bé lớn lên.', 'Casa Preschool (formerly known as Casa dei Bambini) is a preschool group that has been running in Hanoi for over 10 years. "Casa" means "home"; the three red leaves in our logo stand for father, mother and school supporting each child as they grow.')}</p>
+          <p><a href={url('about', lang)}>{t('Tìm hiểu về Casa Preschool', 'Learn more about Casa Preschool')}</a></p>
+          {KHAU_HIEU_PHU && <p class="ba-la__ky">{KHAU_HIEU_PHU[lang]}</p>}
         </div>
-        <div class="the">
-          <h3>{t('Hệ song ngữ', 'Bilingual track')}</h3>
-          <p class="the__mo-ta">{t('Mỗi lớp có giáo viên chủ nhiệm và hai trợ giảng; giáo viên nước ngoài dạy theo tiết.', 'Each class has a homeroom teacher and two teaching assistants; a foreign teacher teaches scheduled lessons.')}</p>
-          <p class="the__phu">{t(`Có ở cơ sở: ${coHe('songNgu')}`, `Available at: ${coHe('songNgu')}`)}</p>
-        </div>
-      </div>
-      <p class="sau-luoi"><a href={url('programmes', lang) + '#so-sanh-he'}>{t('So sánh hai hệ chi tiết', 'Compare the two tracks in detail')}</a></p>
-    </div>
-  </section>
-
-  <section class="phan phan--phu" aria-labelledby="mot-ngay">
-    <div class="khung">
-      <div class="phan__dau">
-        <h2 id="mot-ngay">{t('Một ngày ở Casa', 'A day at Casa')}</h2>
-      </div>
-      <MotNgay lang={lang} />
-      <div class="khoi-video">
-        <KhungVideo lang={lang} src="/video/mot-ngay-o-casa-kim-ma.mp4" poster="/video/mot-ngay-o-casa-kim-ma.webp" rong={960} cao={540}
-          tieuDe={t('Xem một ngày của bé ở cơ sở Kim Mã', 'Watch a day at the Kim Mã campus')}
-          moTa={t('(2 phút 17 giây, lời và phụ đề tiếng Việt)', '(2 min 17 s, Vietnamese narration and subtitles)')} />
-      </div>
-    </div>
-  </section>
-
-  <section class="phan" aria-labelledby="ve-casa">
-    <div class="khung khoi-anh-chu">
-      <Picture class="khoi-anh-chu__anh" src={ANH.banTay.src} formats={['avif', 'webp']} widths={[400, 640, 900]}
-        sizes="(min-width: 56rem) 40vw, 100vw" loading="lazy"
-        alt={ANH.banTay.alt[lang]} />
-      <div>
-        <h2 id="ve-casa">{t('Về Casa Preschool', 'About Casa Preschool')}</h2>
-        <p class="nhan-phan">{KHAU_HIEU[lang]}</p>
-        <p>{t('Casa Preschool (tên trước đây: Casa dei Bambini) là hệ thống mầm non xuyên suốt hơn 10 năm tại Hà Nội. Ba chiếc lá đỏ trên logo là bố, mẹ và nhà trường cùng nâng đỡ bé lớn lên.', 'Casa Preschool (formerly known as Casa dei Bambini) is a preschool group that has been running in Hanoi for over 10 years. The three red leaves in our logo stand for father, mother and school supporting each child as they grow.')}</p>
-        <p><a href={url('about', lang)}>{t('Tìm hiểu về Casa Preschool', 'Learn more about Casa Preschool')}</a></p>
+        <ul class="ba-la__gia-tri" role="list" aria-label={t('Năm giá trị CASA LOVE', 'The five CASA LOVE values')}>
+          <li><b>C</b><span>{t('Lòng trắc ẩn', 'Compassion')}</span></li>
+          <li><b>A</b><span>{t('Tính tự chủ', 'Autonomy')}</span></li>
+          <li><b>S</b><span>{t('Kiên cường', 'Steadfastness')}</span></li>
+          <li><b>A</b><span>{t('Trách nhiệm', 'Accountability')}</span></li>
+          <li><b>LOVE</b><span>{t('Tình yêu thương', 'Love')}</span></li>
+        </ul>
       </div>
     </div>
   </section>
