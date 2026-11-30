@@ -9,6 +9,8 @@
 #   sudo -H -u casa-website /opt/casa-website/src/deploy/cap-nhat-ban-thu.sh
 # Xem trước bản có cơ sở Ciputra (chỉ trên bản thử):
 #   sudo -H -u casa-website env CASA_CIPUTRA=1 /opt/casa-website/src/deploy/cap-nhat-ban-thu.sh
+# Xem trước khẩu hiệu mới của bộ định vị (Q47, chờ chủ trường duyệt; chỉ trên bản thử):
+#   sudo -H -u casa-website env CASA_DINH_VI_MOI=1 /opt/casa-website/src/deploy/cap-nhat-ban-thu.sh
 # Không xoá bản cũ nào; quay lui xem docs/TRIEN-KHAI.md, mục "Quay lui".
 set -euo pipefail
 
@@ -28,8 +30,12 @@ echo "  commit: $(git log -1 --format='%h %s')"
 echo "▶ Cài thư viện"
 npm ci --no-audit --no-fund
 
-if [ "${CASA_CIPUTRA:-}" = "1" ]; then
-  echo "▶ Chế độ XEM TRƯỚC CÓ CIPUTRA (CASA_CIPUTRA=1): chỉ dùng cho bản thử, không dùng cho tên miền chính"
+# Chế độ xem trước: chỉ trỏ "xem-truoc", không bao giờ trỏ "current" (tên miền chính).
+XEM_TRUOC=""
+[ "${CASA_CIPUTRA:-}" = "1" ] && XEM_TRUOC="${XEM_TRUOC} Ciputra"
+[ "${CASA_DINH_VI_MOI:-}" = "1" ] && XEM_TRUOC="${XEM_TRUOC} khẩu-hiệu-mới"
+if [ -n "$XEM_TRUOC" ]; then
+  echo "▶ Chế độ XEM TRƯỚC (${XEM_TRUOC# }): chỉ dùng cho bản thử, không dùng cho tên miền chính"
 else
   echo "▶ Chế độ theo công tắc trong src/data/co-so.ts (mặc định: 3 cơ sở, chưa có Ciputra)"
 fi
@@ -46,10 +52,10 @@ cp -a dist/. "${GOC_WEB}/releases/${BAN}/"
 echo "$(git log -1 --format='%H')" > "${GOC_WEB}/releases/${BAN}/.commit"
 tro() { ln -sfn "releases/${BAN}" "${GOC_WEB}/$1.moi"; mv -T "${GOC_WEB}/$1.moi" "${GOC_WEB}/$1"; }
 tro xem-truoc
-if [ "${CASA_CIPUTRA:-}" = "1" ]; then
-  echo "✔ Bản xem trước có Ciputra: ${GOC_WEB}/xem-truoc → releases/${BAN}"
+if [ -n "$XEM_TRUOC" ]; then
+  echo "✔ Bản xem trước (${XEM_TRUOC# }): ${GOC_WEB}/xem-truoc → releases/${BAN}"
   echo "  Tên miền chính (current) giữ nguyên: $(readlink "${GOC_WEB}/current" 2>/dev/null || echo 'chưa có')"
-  echo "  Xem xong, chạy lại lệnh này không có CASA_CIPUTRA=1 để bản thử về bản 3 cơ sở."
+  echo "  Xem xong, chạy lại lệnh này không kèm biến môi trường để bản thử về bản thường."
 else
   tro current
   echo "✔ Đã phát hành: current và xem-truoc → releases/${BAN}"

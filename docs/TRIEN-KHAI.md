@@ -183,6 +183,14 @@ sudo -H -u casa-website env CASA_CIPUTRA=1 /opt/casa-website/src/deploy/cap-nhat
 
 Xem xong, chạy lại lệnh cập nhật thường (không có `CASA_CIPUTRA=1`) để bản thử về bản 3 cơ sở.
 
+**Xem trước khẩu hiệu mới** (bộ định vị Q47, chờ chủ trường duyệt): cũng chỉ đổi bản thử, không đụng `current`.
+
+```bash
+sudo -H -u casa-website env CASA_DINH_VI_MOI=1 /opt/casa-website/src/deploy/cap-nhat-ban-thu.sh
+```
+
+Có thể kèm cả hai biến (`env CASA_CIPUTRA=1 CASA_DINH_VI_MOI=1 …`). Xem xong, chạy lại lệnh cập nhật thường.
+
 ## Đổi mật khẩu xem
 
 Chỉ cần gõ mật khẩu mới hai lần; kịch bản tự tạo mã băm, thay vào tệp cấu hình, kiểm tra và nạp lại Caddy. Cấu hình lỗi thì tự khôi phục, mật khẩu cũ vẫn dùng được.
