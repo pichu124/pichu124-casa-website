@@ -62,6 +62,7 @@ const TAT_CA_CO_SO: CoSo[] = [
         { vi: 'Không gian yên tĩnh, gần gũi: trường nằm trong khu Vạn Phúc, tách khỏi sự ồn ào của trục đường lớn, giúp bé thấy nhẹ nhàng, thân thiện mỗi ngày tới lớp.', en: 'A quiet, homely setting: the school is in the Vạn Phúc area, away from the noise of the main road, so children feel calm and at ease each day.' },
         { vi: 'Chăm sóc sát sao: lớp học ấm cúng giúp cô theo sát nhịp sinh hoạt, bữa ăn, giấc ngủ và cảm xúc của từng bé.', en: 'Close care: cosy classes let teachers follow each child’s routine, meals, sleep and feelings closely.' },
         { vi: 'Học qua trải nghiệm: hoạt động khám phá, ngôn ngữ và kỹ năng gần gũi với lứa tuổi mầm non, có phương pháp và giáo cụ Montessori bổ trợ.', en: 'Learning through experience: exploration, language and skills activities suited to preschool age, supported by Montessori methods and materials.' },
+        { vi: 'Tiếng Anh với giáo viên nước ngoài: lớp dưới 3 tuổi khoảng 1 giờ mỗi ngày, lớp 3–6 tuổi khoảng 2–2,5 giờ mỗi ngày, trong đó có môn English theo khung Cambridge Early Years khoảng 40 phút.', en: 'English with foreign teachers: about 1 hour a day for classes under 3, and about 2–2.5 hours a day for ages 3–6, including about 40 minutes of English based on the Cambridge Early Years framework.' },
       ],
     },
     buaAn: BUA_4,
