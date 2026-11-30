@@ -4,8 +4,7 @@ tieuDe: "Hoạt động ngoại khoá ở trường mầm non: ba mẹ nên hỏ
 moTa: "Ngoại khoá ở mầm non gồm những gì, bé được gì từ âm nhạc, khoa học, vận động, kỹ năng an toàn, và 6 câu ba mẹ nên hỏi khi tìm hiểu trường."
 h1: "Hoạt động ngoại khoá ở trường mầm non: ba mẹ nên hỏi gì?"
 tom: "Các nhóm hoạt động ngoại khoá thường gặp, bé được gì từ mỗi nhóm, và 6 câu nên hỏi khi chọn trường."
-ngay: "2026-12-01"
-nhap: true
+ngay: "2026-11-30"
 danVe: programmes
 ---
 

@@ -4,8 +4,7 @@ tieuDe: "Extracurricular activities at preschool: what to ask"
 moTa: "What preschool extracurricular activities include, what children gain from music, science, movement and safety skills, and 6 questions to ask a school."
 h1: "Extracurricular activities at preschool: what should parents ask?"
 tom: "The common kinds of extracurricular activities, what children gain from each, and 6 questions to ask when choosing a school."
-ngay: "2026-12-01"
-nhap: true
+ngay: "2026-11-30"
 danVe: programmes
 ---
 
