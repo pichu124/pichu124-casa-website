@@ -534,7 +534,7 @@ body.co-thanh-day { padding-bottom: calc(var(--cao-thanh-day) + env(safe-area-in
 .tru-cot > li::before { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 6px; background: var(--brand-pastel); }
 .tru-cot > li:nth-child(2)::before { background: var(--brand-navy); }
 .tru-cot > li:nth-child(3)::before { background: var(--mau-go); }
-.tru-cot__so { font-size: 2.5rem; font-weight: 700; line-height: 1; color: var(--brand-pastel); margin-bottom: var(--k-3); }
+.tru-cot__so { font-size: 2.5rem; font-weight: 700; line-height: 1; color: #5b84b1; /* xanh pastel đậm: 3,9:1 trên trắng, đạt AA cho chữ lớn */ margin-bottom: var(--k-3); }
 .tru-cot h3 { font-size: 1.5rem; font-weight: 700; margin-bottom: var(--k-2); }
 .tru-cot__hua { font-size: var(--co-lon); color: var(--brand-navy); font-weight: 600; margin-bottom: var(--k-4); }
 .tru-cot ul { list-style: none; padding: 0; margin: 0 0 var(--k-5); display: grid; gap: var(--k-3); }

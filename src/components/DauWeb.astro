@@ -61,7 +61,7 @@ const dangKy = url('admissions', lang) + FORM_ANCHOR;
     <div class="dau-web__hanh-dong">
       <a class="dau-web__dien-thoai" href={LIEN_HE.tel}>{lang === 'en' ? LIEN_HE.hotlineQuocTe : LIEN_HE.hotline}</a>
       <a class="doi-ngon-ngu" href={linkKhac} hreflang={khac} lang={khac}
-        aria-label={khac === 'en' ? 'English version' : 'Bản tiếng Việt'}>{khac.toUpperCase()}</a>
+        aria-label={khac === 'en' ? 'EN, English version' : 'VI, Bản tiếng Việt'}>{khac.toUpperCase()}</a>
       <a class="nut-goi-nho" href={LIEN_HE.tel} aria-label={t(`Gọi ${LIEN_HE.hotline}`, `Call ${LIEN_HE.hotlineQuocTe}`)}><Icon ten="dien-thoai" /></a>
       <a class="nut nut--chinh dau-web__nut-dang-ky" href={dangKy}>{t('Đăng ký tham quan', 'Book a visit')}</a>
 
