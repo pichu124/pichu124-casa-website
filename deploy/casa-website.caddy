@@ -3,7 +3,9 @@
 #   import /etc/caddy/sites/*.caddy
 # Không sửa khối của app casa-mamnon.
 #
-# Tên miền bản thử: casa-website-thu.duckdns.org (DuckDNS, chọn ngày 15/11/2026).
+# Tên miền bản thử: moi.casadeibambini.edu.vn (người phụ trách dự án chọn 3/12/2026), chạy song song với
+# casa-website-thu.duckdns.org (tên cũ từ 15/11/2026, giữ để đường dẫn cũ vẫn mở được).
+# Đổi tên miền trên máy: sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh --doi-ten-mien
 # Thay một chỗ trước khi dùng:
 #   MA_BAM_MAT_KHAU   → kết quả của lệnh `caddy hash-password` (không phải mật khẩu gốc)
 # Khi tệp mẫu này thay đổi, áp dụng lên máy bằng: sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh
@@ -13,7 +15,7 @@
 # Bản thử đọc thư mục "xem-truoc", tên miền chính đọc "current" (deploy/casa-website-chinh.caddy).
 # Bản xem trước có Ciputra (CASA_CIPUTRA=1) chỉ được trỏ vào "xem-truoc", không bao giờ vào "current".
 
-casa-website-thu.duckdns.org {
+casa-website-thu.duckdns.org, moi.casadeibambini.edu.vn {
 	root * /var/www/casa-website/xem-truoc
 	encode zstd gzip
 

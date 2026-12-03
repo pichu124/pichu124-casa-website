@@ -8,7 +8,7 @@
 // Cách chạy trên VPS (bằng user casa-website: chỉ user này đọc được /opt/casa-website):
 //   Bản thử (có mật khẩu xem; mật khẩu gõ vào, không hiện, không lưu, không ghi vào nhật ký sudo):
 //     read -rsp "Mật khẩu xem bản thử: " CASA_MK; echo; export CASA_MK
-//     sudo --preserve-env=CASA_MK -H -u casa-website node /opt/casa-website/src/scripts/kiem-tra-chuyen-huong.mjs https://casa-website-thu.duckdns.org
+//     sudo --preserve-env=CASA_MK -H -u casa-website node /opt/casa-website/src/scripts/kiem-tra-chuyen-huong.mjs https://moi.casadeibambini.edu.vn   (hoặc tên cũ https://casa-website-thu.duckdns.org)
 //     unset CASA_MK
 //   Tên miền chính (sau khi đổi DNS):
 //     sudo -H -u casa-website node /opt/casa-website/src/scripts/kiem-tra-chuyen-huong.mjs https://casadeibambini.edu.vn --chinh

@@ -6,6 +6,29 @@ Lập ngày 15/11/2026, theo tình trạng máy `casamamon` do người phụ tr
 - App casa-mamnon chạy ở `127.0.0.1:3000` (dịch vụ `casa-mamnon.service`).
 - Không có nginx, không có certbot. Tường lửa ufw mở cổng 22, 80, 443.
 
+**Tên miền bản thử mới (3/12/2026, QUYET-DINH Q48):** `moi.casadeibambini.edu.vn`, chạy song song với `casa-website-thu.duckdns.org` (vẫn mở được). Cùng mật khẩu xem, cùng `noindex`. Tên miền chính `casadeibambini.edu.vn` vẫn là WordPress, không đổi gì.
+
+1. Trên trang quản lý DNS của tên miền (ZoneDNS), **thêm** một bản ghi: loại `A`, tên `moi`, giá trị `103.195.238.114`, TTL 300. Không sửa bản ghi `@`, `www`, `MX` hay bản ghi nào khác.
+2. Chờ 5–10 phút, kiểm tra trên VPS (phải ra `103.195.238.114`):
+
+```bash
+getent hosts moi.casadeibambini.edu.vn
+```
+
+3. Lấy mã mới rồi áp dụng tên miền mới cho Caddy (kịch bản tự từ chối nếu DNS chưa trỏ đúng, cấu hình sai thì tự khôi phục; khối của app không bị đụng tới):
+
+```bash
+sudo -H -u casa-website /opt/casa-website/src/deploy/cap-nhat-ban-thu.sh
+```
+
+```bash
+sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh --doi-ten-mien
+```
+
+4. Khoảng 1 phút sau, mở `https://moi.casadeibambini.edu.vn` (đăng nhập `xem` và mật khẩu cũ), thử gửi một đăng ký tham quan.
+
+Khi muốn bỏ tên duckdns: xoá `casa-website-thu.duckdns.org, ` ở dòng tên miền trong `deploy/casa-website.caddy` rồi chạy lại lệnh `--doi-ten-mien`. Kiểm tra 451 đường dẫn cũ dùng được với tên mới: thay địa chỉ trong lệnh kiểm tra bằng `https://moi.casadeibambini.edu.vn`.
+
 **Trạng thái:** bản thử đã chạy từ 15/11/2026 tại `https://casa-website-thu.duckdns.org` (bản `releases/20261115-171851`). Đã kiểm: không mật khẩu → 401; có mật khẩu → 200 kèm `x-robots-tag: noindex, nofollow`; app `casa-school.duckdns.org` vẫn trả 200.
 
 **Vì vậy dùng Caddy, không cài nginx** (QUYET-DINH Q16). Cài nginx sẽ tranh cổng 80/443 với Caddy và làm app ngừng chạy.

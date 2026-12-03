@@ -3,6 +3,9 @@
 # GIỮ NGUYÊN dòng tên miền và các dòng mật khẩu (mã băm) đang dùng trên máy.
 # Cách chạy (bằng user có sudo):
 #   sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh
+# Đổi sang dòng tên miền trong tệp mẫu (ví dụ thêm moi.casadeibambini.edu.vn), vẫn giữ mật khẩu:
+#   sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh --doi-ten-mien
+#   Kịch bản từ chối nếu tên miền mới chưa trỏ về cùng IP với tên miền bản thử đang chạy.
 # Cấu hình mới sai thì tự khôi phục bản cũ; khối của app casa-mamnon không bị đụng tới.
 # Kịch bản cũng chép bảng chuyển hướng URL cũ vào /etc/caddy/casa-website/redirects.caddy
 # (thư mục riêng, KHÔNG đặt trong /etc/caddy/sites/ vì Caddyfile nạp mọi tệp ở đó như một site).
@@ -15,6 +18,12 @@ REDIR_MAU="/opt/casa-website/src/deploy/redirects.caddy"
 REDIR="/etc/caddy/casa-website/redirects.caddy"
 GOC_WEB="/var/www/casa-website"
 
+DOI_TEN_MIEN=0
+case "${1:-}" in
+  "") ;;
+  --doi-ten-mien) DOI_TEN_MIEN=1 ;;
+  *) echo "✘ Tham số lạ: $1 (chỉ nhận --doi-ten-mien)"; exit 1 ;;
+esac
 [ "$(id -u)" -eq 0 ] || { echo "✘ Cần chạy bằng sudo: sudo bash $0"; exit 1; }
 [ -f "$TEP" ] || { echo "✘ Không thấy $TEP. Làm Bước 5 trong docs/TRIEN-KHAI.md trước."; exit 1; }
 [ -f "$MAU" ] || { echo "✘ Không thấy tệp mẫu $MAU. Chạy lệnh cập nhật bản thử trước."; exit 1; }
@@ -42,6 +51,25 @@ MAT_KHAU="$(grep -E '^[[:space:]]+[A-Za-z0-9._-]+[[:space:]]+\$2[aby]\$' "$TEP" 
 [ -n "$DIA_CHI" ] && [ -n "$DIA_CHI_MAU" ] || { echo "✘ Không đọc được dòng tên miền. Chưa đổi gì."; exit 1; }
 [ -n "$MAT_KHAU" ] || { echo "✘ Không thấy dòng mật khẩu nào trong $TEP. Chưa đổi gì."; exit 1; }
 
+# --doi-ten-mien: dùng dòng tên miền của tệp mẫu. Trước đó kiểm tra mọi tên miền trong dòng mẫu
+# đã trỏ về cùng IP với tên miền đang chạy (nếu chưa, Caddy không cấp được HTTPS cho tên mới).
+if [ "$DOI_TEN_MIEN" = 1 ]; then
+  ip_cua() { getent ahostsv4 "$1" | awk 'NR==1 {print $1}'; }
+  CU_DAU="$(echo "${DIA_CHI%\{*}" | tr ',' ' ' | awk '{print $1}')"
+  IP_VPS="$(ip_cua "$CU_DAU")"
+  [ -n "$IP_VPS" ] || { echo "✘ Không tra được IP của $CU_DAU. Chưa đổi gì."; exit 1; }
+  for ten in $(echo "${DIA_CHI_MAU%\{*}" | tr ',' ' '); do
+    ip="$(ip_cua "$ten")"
+    if [ "$ip" != "$IP_VPS" ]; then
+      echo "✘ $ten đang trỏ về '${ip:-chưa có}', chưa phải $IP_VPS. Thêm bản ghi A trên trang quản lý DNS,"
+      echo "  chờ vài phút (kiểm bằng: getent hosts $ten) rồi chạy lại. Chưa đổi gì."
+      exit 1
+    fi
+    echo "  ✔ $ten → $ip"
+  done
+  DIA_CHI="$DIA_CHI_MAU"
+fi
+
 TAM="$(mktemp)"; trap 'rm -f "$TAM"' EXIT
 DIA_CHI="$DIA_CHI" DIA_CHI_MAU="$DIA_CHI_MAU" MAT_KHAU="$MAT_KHAU" awk '
   $0 == ENVIRON["DIA_CHI_MAU"] && !da_thay_dia_chi { print ENVIRON["DIA_CHI"]; da_thay_dia_chi = 1; next }
@@ -64,5 +92,6 @@ if ! caddy validate --config "$CADDYFILE" --adapter caddyfile >/dev/null 2>&1; t
   exit 1
 fi
 systemctl reload caddy
-echo "✔ Đã áp dụng cấu hình Caddy mới (giữ tên miền: ${DIA_CHI%\{*}và mật khẩu cũ)."
+echo "✔ Đã áp dụng cấu hình Caddy mới (tên miền: ${DIA_CHI%\{*}; giữ mật khẩu cũ)."
+[ "$DOI_TEN_MIEN" = 1 ] && echo "  Caddy tự xin HTTPS cho tên mới trong khoảng 1 phút; mở thử bằng trình duyệt."
 echo "  Bản trước khi đổi: ${TEP}.bak"

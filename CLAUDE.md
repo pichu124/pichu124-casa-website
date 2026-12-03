@@ -121,4 +121,4 @@ Liệt kê lại trong mỗi báo cáo nếu chặn việc. Câu hỏi chi tiế
 - Ảnh cho Ciputra (phối cảnh, mặt tiền) khi có. (Ảnh 3 cơ sở cũ đã có và đã được đồng ý từ 19/11/2026; logo, màu nhận diện có từ 18/11/2026.)
 - Số nhà của tòa Block 1 ở Ciputra.
 - Duyệt thời hạn lưu dữ liệu 12 tháng và rà pháp lý Chính sách dữ liệu. (Chân trang ghi "Trường mầm non Casa Preschool" theo phiếu câu 17.)
-- (Bản thử đã chạy ở `casa-website-thu.duckdns.org` từ 15/11/2026; VPS IP `103.195.238.114`.)
+- (Bản thử đã chạy ở `casa-website-thu.duckdns.org` từ 15/11/2026; từ 3/12/2026 thêm tên `moi.casadeibambini.edu.vn` (Q48); VPS IP `103.195.238.114`.)
