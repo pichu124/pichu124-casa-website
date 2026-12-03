@@ -19,7 +19,8 @@ casa-website-thu.duckdns.org, moi.casadeibambini.edu.vn {
 	root * /var/www/casa-website/xem-truoc
 	encode zstd gzip
 
-	# Bản thử: chỉ người có mật khẩu mới xem được
+	# Bản thử: chỉ người có mật khẩu mới xem được. Tắt/bật trên máy bằng
+	# cap-nhat-caddy.sh --bo-mat-khau / --bat-mat-khau (người phụ trách dự án bỏ mật khẩu 3/12/2026, Q49)
 	basic_auth {
 		xem MA_BAM_MAT_KHAU
 	}

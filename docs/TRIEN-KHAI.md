@@ -22,10 +22,12 @@ sudo -H -u casa-website /opt/casa-website/src/deploy/cap-nhat-ban-thu.sh
 ```
 
 ```bash
-sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh --doi-ten-mien
+sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh --doi-ten-mien --bo-mat-khau
 ```
 
-4. Khoảng 1 phút sau, mở `https://moi.casadeibambini.edu.vn` (đăng nhập `xem` và mật khẩu cũ), thử gửi một đăng ký tham quan.
+4. Khoảng 1 phút sau, mở `https://moi.casadeibambini.edu.vn` (không cần mật khẩu), thử gửi một đăng ký tham quan.
+
+**Mật khẩu xem bản thử (Q49):** người phụ trách dự án bỏ mật khẩu ngày 3/12/2026 (`--bo-mat-khau`); bản thử vẫn gửi `X-Robots-Tag: noindex`. Mã băm mật khẩu cũ được giữ dạng chú thích trong tệp Caddy, bật lại bằng `sudo bash /opt/casa-website/src/deploy/cap-nhat-caddy.sh --bat-mat-khau`. Khi đang tắt mật khẩu, `doi-mat-khau.sh` không dùng được: bật lại trước rồi mới đổi.
 
 Khi muốn bỏ tên duckdns: xoá `casa-website-thu.duckdns.org, ` ở dòng tên miền trong `deploy/casa-website.caddy` rồi chạy lại lệnh `--doi-ten-mien`. Kiểm tra 451 đường dẫn cũ dùng được với tên mới: thay địa chỉ trong lệnh kiểm tra bằng `https://moi.casadeibambini.edu.vn`.
 
