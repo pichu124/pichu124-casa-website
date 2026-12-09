@@ -85,7 +85,7 @@ const nhanCoSo = (slug: string, ten: string, sap: boolean) =>
     <label class="form__dong-y" for="dk-dong-y">
       <input type="checkbox" id="dk-dong-y" name="dong_y" value="co" required />
       <span>
-        {t('Tôi đồng ý để nhà trường dùng thông tin này để liên hệ tư vấn, theo', 'I agree that the school may use this information to contact me, under the')}
+        {t('Tôi là cha, mẹ hoặc người giám hộ của bé, và đồng ý để nhà trường dùng thông tin này (kể cả tháng/năm sinh của bé) để liên hệ tư vấn, theo', "I am the child's parent or guardian, and I agree that the school may use this information (including my child's month and year of birth) to contact me, under the")}
         <a href={url('privacy', lang)}>{t('Chính sách bảo vệ dữ liệu cá nhân', 'Personal Data Protection Policy')}</a>.
         <span class="form__bat-buoc" aria-hidden="true">*</span>
       </span>
