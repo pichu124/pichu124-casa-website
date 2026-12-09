@@ -63,3 +63,4 @@ Tra Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP (sửa bởi Nghị đ�
 - Nghị định 356 Điều 5: trả lời trong 02 ngày làm việc; xem/sửa/cung cấp 10 ngày, rút đồng ý/hạn chế/phản đối 15 ngày, xoá 20 ngày. Mục 7 Chính sách ghi rõ các hạn này thay câu chung "theo quy định pháp luật".
 - Nghị định 330 Điều 56 khoản 2 điểm b phạt việc không thông báo cho chủ thể về bên nhận ở nước ngoài và mục đích. Mục 5 ghi rõ bên nhận là Google, mục đích lưu giữ và chuyển email.
 - Còn chờ chủ trường: tên bên kiểm soát (pháp nhân) ở mục 1; hồ sơ đánh giá tác động (Mẫu 10) và hồ sơ chuyển dữ liệu ra nước ngoài (Mẫu 09) nộp Bộ Công an; tin Telegram còn tên phụ huynh (xem Q50).
+- Cập nhật cùng ngày: người dùng chọn bỏ tên khỏi mọi tin Telegram của casa-lead (nhánh claude/website-tin-khong-ten, commit f8e35d8; tin ghi "Lead #12 · cơ sở · link"). Đoạn Telegram ở mục 5 Chính sách viết lại cho mọi tin báo và nhắc việc nội bộ. Gộp main chỉ sau khi bản sửa đó chạy trên VPS.
