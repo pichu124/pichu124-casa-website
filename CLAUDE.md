@@ -117,8 +117,8 @@ Mỗi giai đoạn kết thúc bằng một báo cáo ngắn và chờ người 
 
 Liệt kê lại trong mỗi báo cáo nếu chặn việc. Câu hỏi chi tiết nằm trong `docs/PHIEU-BO-SUNG-THONG-TIN.docx`.
 
-- Quyền DNS: người phụ trách dự án có tài khoản quản trị tên miền (phiếu câu 28); chỉ cần ở Giai đoạn 6.
 - Ảnh cho Ciputra (phối cảnh, mặt tiền) khi có. (Ảnh 3 cơ sở cũ đã có và đã được đồng ý từ 19/11/2026; logo, màu nhận diện có từ 18/11/2026.)
 - Số nhà của tòa Block 1 ở Ciputra.
 - Duyệt thời hạn lưu dữ liệu 12 tháng và rà pháp lý Chính sách dữ liệu. (Chân trang ghi "Trường mầm non Casa Preschool" theo phiếu câu 17.)
 - (Bản thử đã chạy ở `casa-website-thu.duckdns.org` từ 15/11/2026; từ 3/12/2026 thêm tên `moi.casadeibambini.edu.vn` (Q48); VPS IP `103.195.238.114`.)
+- Tên miền chính `casadeibambini.edu.vn` chạy site mới trên VPS từ 11/12/2026 (Q52). Site WordPress cũ vẫn nằm trên hosting cPanel làm đường lui; tài khoản hosting đó còn chạy site khác, nên sau 1–2 tháng chỉ gỡ riêng tên miền, không huỷ cả gói.

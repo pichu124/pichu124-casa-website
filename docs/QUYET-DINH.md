@@ -64,3 +64,12 @@ Tra Luật 91/2025/QH15, Nghị định 356/2025/NĐ-CP (sửa bởi Nghị đ�
 - Nghị định 330 Điều 56 khoản 2 điểm b phạt việc không thông báo cho chủ thể về bên nhận ở nước ngoài và mục đích. Mục 5 ghi rõ bên nhận là Google, mục đích lưu giữ và chuyển email.
 - Còn chờ chủ trường: tên bên kiểm soát (pháp nhân) ở mục 1; hồ sơ đánh giá tác động (Mẫu 10) và hồ sơ chuyển dữ liệu ra nước ngoài (Mẫu 09) nộp Bộ Công an; tin Telegram còn tên phụ huynh (xem Q50).
 - Cập nhật cùng ngày: người dùng chọn bỏ tên khỏi mọi tin Telegram của casa-lead (nhánh claude/website-tin-khong-ten, commit f8e35d8; tin ghi "Lead #12 · cơ sở · link"). Đoạn Telegram ở mục 5 Chính sách viết lại cho mọi tin báo và nhắc việc nội bộ. Gộp main chỉ sau khi bản sửa đó chạy trên VPS.
+
+## Q52. Chuyển tên miền chính sang site mới (11/12/2026)
+
+Chủ trường đồng ý (A, 9/12); người phụ trách dự án chạy các bước ngày 11/12/2026:
+- Sao lưu site WordPress cũ trước khi chuyển: thư mục `public_html/casadeibambini.edu.vn` (zip) và cơ sở dữ liệu của site, tải về máy, cất trên Drive của trường. Tài khoản cPanel chứa site cũ còn chạy site aama.org.vn, nên không dùng "Full Account Backup" và sau này không huỷ cả gói.
+- Bản phát hành 20261211-114811; Chính sách dữ liệu ghi hiệu lực từ 11/12/2026 (commit a10684b).
+- Kiểm 451/451 đường dẫn cũ trên bản thử, đổi bản ghi A `@` sang 103.195.238.114 trên ZoneDNS, chạy `bat-ten-mien-chinh.sh` (HTTPS cấp trong vòng 1 phút), kiểm 451/451 trên tên miền chính với `--chinh` (www, http→https, không noindex, robots.txt): đạt.
+- Gửi đăng ký thử: email về tuyensinh@cdb.edu.vn và trang cảm ơn đúng.
+- Quay lui nếu cần: `bat-ten-mien-chinh.sh --tat` rồi trả bản ghi A về 125.212.243.110.
