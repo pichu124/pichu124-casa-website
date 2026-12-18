@@ -34,6 +34,7 @@ url_cu,ngon_ngu,loai,tieu_de,dich_moi,noi_dung,ghi_chu,sitemap,sua_lan_cuoi
 /chuong-trinh-hoc-cho-tre-3-5-tuoi/,vi,trang,,/chuong-trinh/mau-giao/,viết lại,Site cũ ghi 3–5 tuổi; nay là 3–6 tuổi,page,2025-08-09
 /chuong-trinh-hoc-montessori-la-gi/,vi,bai-viet,,/tin-tuc/,bỏ,Bài về phương pháp giáo dục; Montessori không còn là định vị chính,post,2026-02-08
 /chuong-trinh-hoc/,vi,trang,,/chuong-trinh/,viết lại,,page,2026-02-04
+/class-category/co-so-kim-ma/,vi,danh-muc-lop,,/co-so/kim-ma/,viết lại,"Không có trong sitemap cũ; Search Console báo 404 (18/12/2026)",,
 /class-sitemap.xml,vi,sitemap,,/sitemap.xml,bỏ,Sitemap cũ trỏ về sitemap mới,sitemap_index,
 /class/,vi,lop,,/co-so/,bỏ,"Trang lớp 2022 (tên thành phố), chỉ có bản EN",class,2022-07-05
 /class_category-sitemap.xml,vi,sitemap,,/sitemap.xml,bỏ,Sitemap cũ trỏ về sitemap mới,sitemap_index,
@@ -104,6 +105,7 @@ url_cu,ngon_ngu,loai,tieu_de,dich_moi,noi_dung,ghi_chu,sitemap,sua_lan_cuoi
 /en/privacy-policy/,en,trang,,/en/privacy-policy/,bỏ,"Viết mới theo Nghị định 13/2023 và Luật 91/2025; Giữ nguyên đường dẫn, không cần 301",page,2025-07-19
 /en/program-for-children-18-26-month/,en,trang,,/en/programmes/nursery/,viết lại,Site cũ ghi 18 tháng (bản EN ghi 18–26); nay nhận từ 15 tháng,page,2025-07-19
 /en/reasons-for-choosing-casa/,en,trang,,/en/about/,viết lại,Gộp vào Về Casa,page,2025-07-19
+/en/recruit/,en,trang,,/en/contact/,bỏ,"Tuyển dụng bản tiếng Anh (QUYET-DINH Q7); không có trong sitemap cũ; Search Console báo 404 (18/12/2026)",,
 /en/regime-nutrition/,en,trang,,/en/programmes/,viết lại,"4 bữa, bếp tự nấu: đưa vào mục Một ngày ở Casa",page,2022-03-29
 /en/rules/,en,trang,,/en/admissions/,bỏ,Nội quy: bỏ (QUYET-DINH Q6),page,2025-07-19
 /en/study-program/,en,trang,,/en/programmes/,viết lại,,page,2026-01-29
